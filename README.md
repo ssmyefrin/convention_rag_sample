@@ -1,5 +1,10 @@
 # 🧠 Convention RAG
 
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+![LangChain](https://img.shields.io/badge/LangChain-v0.2-green)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-VectorStore-purple)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
 > 코딩 컨벤션 문서를 VectorDB에 저장하고 검색하는 RAG 시스템
 
 코딩 컨벤션 마크다운 문서를 청킹/임베딩하여 VectorDB에 저장하고, 자연어 질의로 관련 컨벤션을 검색할 수 있는 도구입니다.
@@ -16,7 +21,7 @@ convention_rag/
 │       ├── 2_API_Layer.md         # API 계층 규칙
 │       ├── 3_Business_Layer.md    # 비즈니스 계층 규칙
 │       └── 4_Data_Layer.md        # 데이터 계층 규칙
-├── chroma_db/                     # 벡터DB 저장소
+├── chroma_db/                     # 벡터DB 저장소 (로컬 생성됨, .gitignore)
 ├── setup_builder.py               # 벡터DB 구축 스크립트
 ├── search_convention.py           # 벡터DB 검색 테스트
 └── make_crud_prompt.py            # RAG 기반 프롬프트 생성기
@@ -176,6 +181,26 @@ python make_crud_prompt.py
 | 동작 방식 | 내가 검색해야 답을 줌 | 코드를 짤 때 AI가 알아서 문맥을 가져옴 |
 | 팀 확장성 | 개인 도구 | 서버 하나로 팀 전체가 동일한 컨벤션 강제 가능 |
 | IDE 지원 | 별도 스크립트 실행 | 다양한 IDE에서 네이티브하게 동작 |
+
+---
+
+## ❓ Troubleshooting
+
+### Q. SSL 관련 경고(NotOpenSSLWarning)가 뜨거나 다운로드가 안될경우.
+
+Mac 환경의 기본 SSL 라이브러리 호환성 문제일 수 있습니다.
+
+```bash
+pip install "urllib3<2"
+```
+
+### Q. 모델 다운로드 중 타임아웃이 발생할 경우.
+
+BAAI/bge-m3 모델은 용량이 큽니다(~2GB). 네트워크 환경이 좋지 않다면 타임아웃 시간을 늘려주세요.
+
+```bash
+export HUGGINGFACE_HUB_READ_TIMEOUT=300
+```
 
 ---
 
