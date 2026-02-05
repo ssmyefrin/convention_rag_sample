@@ -1,0 +1,28 @@
+# Vector DB (재생성 가능)
+chroma_db/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# 환경 변수
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 생성된 파일
+notice_prompt.txt
+
+# OS
+.DS_Store
+Thumbs.db
